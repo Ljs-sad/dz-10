@@ -13,9 +13,9 @@
             PublishingHaus = publishingHaus;
         }
 
-        public void Print()
+        public string Print()
         {
-            Console.WriteLine($"Название книги: {Name}\nАвтор: {Author}\nИздательство: {PublishingHaus}");
+            return $"Название книги: {Name}\nАвтор: {Author}\nИздательство: {PublishingHaus}";
         }
     }
 }

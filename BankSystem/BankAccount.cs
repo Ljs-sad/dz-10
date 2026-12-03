@@ -1,10 +1,8 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
-
-namespace BankSystem
+﻿namespace BankSystem
 {
     public class BankAccount : IDisposable
     {
-        private static byte _nextAccountNumber = 1;
+        private static uint _nextAccountNumber = 1;
 
         private string _accountNumber;
         private decimal _balance;
@@ -18,30 +16,22 @@ namespace BankSystem
             _nextAccountNumber++;
         }
 
-        internal BankAccount()
-        {
-            GenerateAccountNumber();
-            this._balance = 0;
-            this._accountType = AccountType.Current;
-        }
-
-        internal BankAccount(decimal balance)
-        {
-            GenerateAccountNumber();
-            this._balance = balance;
-        }
-
-        internal BankAccount(AccountType accountType)
-        {
-            GenerateAccountNumber();
-            this._accountType = accountType;
-        }
-
         internal BankAccount(decimal balance, AccountType accountType)
         {
             GenerateAccountNumber();
-            this._balance = balance;
-            this._accountType = accountType;
+            _balance = balance;
+            _accountType = accountType;
+        }
+        internal BankAccount() : this(0m, AccountType.Current)
+        {
+        }
+
+        internal BankAccount(decimal balance) : this(balance, AccountType.Current)
+        {
+        }
+
+        internal BankAccount(AccountType accountType) : this(0m, accountType)
+        {
         }
 
         public string GetAccountNumber() => _accountNumber;
@@ -123,38 +113,24 @@ namespace BankSystem
 
         public static bool operator ==(BankAccount account1, BankAccount account2)
         {
-            if (account1 is null && account2 is null)
-            {
+            if (ReferenceEquals(account1, account2))
                 return true;
-            }
             if (account1 is null || account2 is null)
-            {
                 return false;
-            }
             return account1.Equals(account2);
         }
 
         public static bool operator !=(BankAccount account1, BankAccount account2)
         {
-            if (account1 is null || account2 is null)
-            {
-                return true;
-            }
-            if (account1 is null && account2 is null)
-            {
-                return false;
-            }
-            return account1.Equals(account2);
+            return !(account1 == account2);
         }
 
-        public override bool Equals(object obj)
+        public override bool Equals(object? obj)
         {
-            BankAccount account2 = obj as BankAccount;
-            if (account2 != null)
-            {
-                return account2 == this;
-            }
-            return false;
+            if (obj is not BankAccount other)
+                return false;
+
+            return _accountNumber == other._accountNumber && _accountType == other._accountType && _balance == other._balance;
         }
 
         public override int GetHashCode()

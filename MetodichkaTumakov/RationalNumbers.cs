@@ -1,20 +1,44 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
-
-namespace MetodichkaTumakov
+﻿namespace MetodichkaTumakov
 {
     public class RationalNumbers
     {
-        public int Numerator;
-        public int Denominator;
+        private int _numerator;
+        private int _denominator;
+
+        private static long GreatestCommonDivisor(long a, long b)
+        {
+            while (b != 0)
+            {
+                long temp = b;
+                b = a % b;
+                a = temp;
+            }
+            return a == 0 ? 1 : a;
+        }
 
         public RationalNumbers(int numerator, int denominator)
         {
             if (denominator == 0)
+                throw new ArgumentException("Знаменатель не может быть равен нулю.", nameof(denominator));
+
+            long num = numerator;
+            long den = denominator;
+
+            if (den < 0)
             {
-                throw new ArgumentException("Знаменатель не может быть равен нулю.");
+                num = -num;
+                den = -den;
             }
-            Numerator = numerator;
-            Denominator = denominator;
+
+            long gcd = GreatestCommonDivisor(Math.Abs(num), den);
+            num /= gcd;
+            den /= gcd;
+
+            checked
+            {
+                _numerator = (int)num;
+                _denominator = (int)den;
+            }
         }
 
         public static bool operator ==(RationalNumbers rational1, RationalNumbers rational2)
@@ -29,94 +53,94 @@ namespace MetodichkaTumakov
 
         public static RationalNumbers operator +(RationalNumbers rational1, RationalNumbers rational2)
         {
-            int numerator = rational1.Numerator * rational2.Denominator + rational2.Numerator * rational1.Denominator;
-            int denominator = rational1.Denominator * rational2.Denominator;
+            int numerator = rational1._numerator * rational2._denominator + rational2._numerator * rational1._denominator;
+            int denominator = rational1._denominator * rational2._denominator;
             return new RationalNumbers(numerator, denominator);
         }
 
         public static RationalNumbers operator -(RationalNumbers rational1, RationalNumbers rational2)
         {
-            int numerator = rational1.Numerator * rational2.Denominator - rational2.Numerator * rational1.Denominator;
-            int denominator = rational1.Denominator * rational2.Denominator;
+            int numerator = rational1._numerator * rational2._denominator - rational2._numerator * rational1._denominator;
+            int denominator = rational1._denominator * rational2._denominator;
             return new RationalNumbers(numerator, denominator);
         }
 
         public static bool operator >(RationalNumbers rational1, RationalNumbers rational2)
         {
-            return rational1.Numerator * rational2.Denominator > rational2.Numerator * rational1.Denominator;
+            return rational1._numerator * rational2._denominator > rational2._numerator * rational1._denominator;
         }
 
         public static bool operator <(RationalNumbers rational1, RationalNumbers rational2)
         {
-            return rational1.Numerator * rational2.Denominator < rational2.Numerator * rational1.Denominator;
+            return rational1._numerator * rational2._denominator < rational2._numerator * rational1._denominator;
         }
 
         public static bool operator >=(RationalNumbers rational1, RationalNumbers rational2)
         {
-            return rational1.Numerator * rational2.Denominator >= rational2.Numerator * rational1.Denominator;
+            return rational1._numerator * rational2._denominator >= rational2._numerator * rational1._denominator;
         }
 
         public static bool operator <=(RationalNumbers rational1, RationalNumbers rational2)
         {
-            return rational1.Numerator * rational2.Denominator <= rational2.Numerator * rational1.Denominator;
+            return rational1._numerator * rational2._denominator <= rational2._numerator * rational1._denominator;
         }
 
         public static RationalNumbers operator ++(RationalNumbers num1)
         {
-            return new RationalNumbers(num1.Numerator + num1.Denominator, num1.Denominator);
+            return new RationalNumbers(num1._numerator + num1._denominator, num1._denominator);
         }
 
 
         public static implicit operator float(RationalNumbers rational)
         {
-            return (float)rational.Numerator / rational.Denominator;
+            return (float)rational._numerator / rational._denominator;
         }
 
         public static implicit operator int(RationalNumbers rational)
         {
-            return (int)rational.Numerator / rational.Denominator;
+            return (int)rational._numerator / rational._denominator;
         }
 
         public static RationalNumbers operator *(RationalNumbers rational1, RationalNumbers rational2)
         {
-            int numerator = rational1.Numerator * rational2.Numerator;
-            int denominator = rational1.Denominator * rational2.Denominator;
+            int numerator = rational1._numerator * rational2._numerator;
+            int denominator = rational1._denominator * rational2._denominator;
             return new RationalNumbers(numerator, denominator);
         }
 
         public static RationalNumbers operator /(RationalNumbers rational1, RationalNumbers rational2)
         {
-            if (rational2.Numerator == 0)
+            if (rational2._numerator == 0)
             {
                 throw new DivideByZeroException("Деление на ноль невозможно.");
             }
-            int numerator = rational1.Numerator * rational2.Denominator;
-            int denominator = rational1.Denominator * rational2.Numerator;
+            int numerator = rational1._numerator * rational2._denominator;
+            int denominator = rational1._denominator * rational2._numerator;
             return new RationalNumbers(numerator, denominator);
         }
 
         public static RationalNumbers operator %(RationalNumbers num1, RationalNumbers num2)
         {
-            return new RationalNumbers(num1.Numerator / num1.Denominator % num2.Numerator * num2.Denominator, num1.Denominator);
+            return new RationalNumbers(num1._numerator / num1._denominator % num2._numerator * num2._denominator, num1._denominator);
         }
 
-        public override bool Equals(object obj)
+        public override bool Equals(object? obj)
         {
             if (obj is RationalNumbers other)
             {
-                return Numerator * other.Denominator == Denominator * other.Numerator;
+                return this._numerator * other._denominator == other._numerator * this._denominator;
             }
             return false;
         }
 
         public override int GetHashCode()
         {
-            return HashCode.Combine(Numerator, Denominator);
+            return HashCode.Combine(_numerator, _denominator);
         }
 
         public override string ToString()
         {
-            return $"{Numerator}/{Denominator}";
+            return $"{_numerator}/{_denominator}";
         }
     }
 }
