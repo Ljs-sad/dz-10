@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BankSystem/BankSystem.csproj" />
+  <Project Path="BuildingSystem/BuildingSystem.csproj" />
+  <Project Path="MetodichkaTumakov/MetodichkaTumakov.csproj" />
+</Solution>
