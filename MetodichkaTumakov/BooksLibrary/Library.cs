@@ -10,7 +10,7 @@
 
         public delegate int ComparyObject(Book book1, Book book2);
 
-        public int CompareByTitle(Book book1, Book book2)
+        public int CompareByName(Book book1, Book book2)
         {
             return string.Compare(book1.Name, book2.Name);
         }
@@ -20,12 +20,12 @@
             return string.Compare(book1.Author, book2.Author);
         }
 
-        public int CompareByPublisher(Book book1, Book book2)
+        public int CompareByPublishingHaus(Book book1, Book book2)
         {
             return string.Compare(book1.PublishingHaus, book2.PublishingHaus);
         }
 
-        public void AddBooks(List<Book> books)
+        public void AddBooks(params Book[] books)
         {
             foreach (Book book in books)
             {

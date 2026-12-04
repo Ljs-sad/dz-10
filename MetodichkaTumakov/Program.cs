@@ -171,6 +171,58 @@ namespace MetodichkaTumakov
             Console.WriteLine($"- a < b: {number1 < number2}");
             Console.WriteLine($"- a >= b: {number1 >= number2}");
             Console.WriteLine($"- a <= b: {number1 <= number2}");
+
+            Console.ReadKey();
+        }
+
+        public static void Homework12_1()
+        {
+            Console.WriteLine("\n- Домашнее задание 12.1 -\n");
+            ComplexNumber complex1 = new ComplexNumber("3+4i");
+            ComplexNumber complex2 = new ComplexNumber("1-2i");
+            Console.WriteLine($"Первое комплексное число (a): {complex1}\nВторое комплексное число (b): {complex2}\n");
+            Console.WriteLine($"- a + b: {complex1 + complex2}");
+            Console.WriteLine($"- a - b: {complex1 - complex2}");
+            Console.WriteLine($"- a * b: {complex1 * complex2}");
+            Console.WriteLine($"- a == b: {complex1 == complex2}");
+            Console.WriteLine($"- a != b: {complex1 != complex2}");
+
+            Console.ReadKey();
+        }
+
+        public static void Homework12_2()
+        {
+            var library = new Library();
+            library.AddBooks(
+                new Book("Гроза", "Островский А.Н.", "Азбука"),
+                new Book("Капитанская дочка", "Пушкин А.С.", "АСТ-мир"),
+                new Book("Герой нашего времени", "Лермонтов М.Ю.", "Эксмо"),
+                new Book("Отцы и дети", "Тургенев И.С.", "Издательство лучших"),
+                new Book("Белые ночи", "Достоевский Ф.М.", "Самое лучшее издательство")
+                );
+            Console.WriteLine("Исходный список: ");
+            library.PrintAll();
+
+            Console.WriteLine();
+            library.Sort(library.CompareByName);
+            Console.WriteLine("Отсортированный по названию: ");
+            Console.WriteLine();
+            library.PrintAll();
+            Console.WriteLine();
+
+            library.Sort(library.CompareByAuthor);
+            Console.WriteLine("Отсортированный по атвору: ");
+            Console.WriteLine();
+            library.PrintAll();
+            Console.WriteLine();
+
+            library.Sort(library.CompareByPublishingHaus);
+            Console.WriteLine("Отсортированный по издательству: ");
+            Console.WriteLine();
+            library.PrintAll();
+            Console.WriteLine();
+
+            Console.ReadKey();
         }
 
         static void Main(string[] args)
@@ -178,6 +230,8 @@ namespace MetodichkaTumakov
             Task11_1_2();
             HomeWork11_1_2();
             Task12_2();
+            Homework12_1();
+            Homework12_2();
 
         }
     }

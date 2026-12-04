@@ -2,7 +2,6 @@
 {
      public class Organisation
     {
-        // Получаем имена тех, кто участвовал в последних 3 мероприятиях
         public static List<string> GetRecentParticipants(List<Event> history)
         {
             List<string> names = new List<string>();
@@ -18,13 +17,11 @@
             return names;
         }
 
-        // Выбор студентов для мероприятия
         public static List<Student> SelectStudents(List<Student> allStudents, List<string> recentNames, int countPerGroup)
         {
             List<Student> selected = new List<Student>();
             Random rnd = new Random();
 
-            // Получаем список уникальных групп
             List<string> groups = new List<string>();
             foreach (var student in allStudents)
             {
@@ -36,7 +33,6 @@
 
             foreach (string group in groups)
             {
-                // Все студенты этой группы
                 List<Student> groupStudents = new List<Student>();
                 foreach (var student in allStudents)
                 {
@@ -46,7 +42,6 @@
                     }
                 }
 
-                // Делим на "халявщиков" и "активистов"
                 List<Student> slackers = new List<Student>();
                 List<Student> active = new List<Student>();
 
@@ -62,16 +57,13 @@
                     }
                 }
 
-                // Перемешиваем
                 slackers = slackers.OrderBy(x => rnd.Next()).ToList();
                 active = active.OrderBy(x => rnd.Next()).ToList();
 
-                // Объединяем: сначала халявщики, потом активисты
                 List<Student> sortedGroup = new List<Student>();
                 sortedGroup.AddRange(slackers);
                 sortedGroup.AddRange(active);
 
-                // Берем нужное количество
                 for (int i = 0; i < Math.Min(countPerGroup, sortedGroup.Count); i++)
                 {
                     selected.Add(sortedGroup[i]);

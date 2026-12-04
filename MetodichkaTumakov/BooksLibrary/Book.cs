@@ -15,7 +15,7 @@
 
         public string Print()
         {
-            return $"Название книги: {Name}\nАвтор: {Author}\nИздательство: {PublishingHaus}";
+            return $"\nНазвание книги: {Name}\nАвтор: {Author}\nИздательство: {PublishingHaus}\n";
         }
     }
 }

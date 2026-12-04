@@ -48,7 +48,6 @@
             return students;
         }
 
-        // Чтение истории мероприятий
         public static List<Event> LoadEvents()
         {
             List<Event> events = new List<Event>();
@@ -59,7 +58,6 @@
             return events;
         }
 
-        // Запись мероприятия в файл
         public static void SaveEvent(Event newEvent)
         {
             using (StreamWriter sw = new StreamWriter(EventsFile, append: true))
