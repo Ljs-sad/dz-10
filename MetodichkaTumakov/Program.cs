@@ -1,4 +1,5 @@
 ﻿using BankSystem;
+using MetodichkaTumakov.BooksLibrary;
 
 namespace MetodichkaTumakov
 {
@@ -192,6 +193,8 @@ namespace MetodichkaTumakov
 
         public static void Homework12_2()
         {
+            Console.WriteLine("\n- Домашнее задание 12.2 -\n");
+
             var library = new Library();
             library.AddBooks(
                 new Book("Гроза", "Островский А.Н.", "Азбука"),
